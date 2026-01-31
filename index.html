@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NİĞ-KAY SUSAM | Doğal Lezzetlerin Adresi</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        /* --- GENEL AYARLAR --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; overflow-x: hidden; }
+        body { background-color: #ffffff; color: #333; font-family: 'Montserrat', sans-serif; line-height: 1.6; }
+
+        /* --- İLERLEME ÇUBUĞU --- */
+        #progress-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 5px; z-index: 9999; background: transparent;
+        }
+        #progress-bar {
+            height: 100%; background: #d4a017; width: 0%; transition: width 0.1s ease-out; box-shadow: 0 0 10px rgba(212, 160, 23, 0.7);
+        }
+
+        /* --- HEADER --- */
+        header {
+            width: 100%;
+            /* Arkaplan görseli buraya gelecek */
+            background: linear-gradient(to bottom, rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('susam-banner.jpg');
+            background-size: cover;
+            background-position: center;
+            border-bottom: 3px solid #d4a017;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        .header-container {
+            max-width: 1200px; 
+            margin: 0 auto; 
+            display: flex; 
+            flex-direction: row; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 10px 20px;
+        }
+
+        .logo-area img {
+            height: 70px; 
+            filter: drop-shadow(0 0 5px rgba(255,255,255,0.2)); 
+            transition: transform 0.3s;
+            display: block;
+        }
+        .logo-area img:hover { transform: scale(1.05); }
+
+        nav ul { 
+            display: flex; 
+            list-style: none; 
+            gap: 30px; 
+            margin: 0; 
+            padding: 0; 
+        }
+
+        nav ul li a {
+            text-decoration: none; color: #fff; font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; position: relative;
+        }
+        nav ul li a:hover { color: #d4a017; }
+        nav ul li a::after {
+            content: ''; width: 0; height: 2px; background: #d4a017; position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%); transition: 0.3s;
+        }
+        nav ul li a:hover::after { width: 100%; }
+
+        /* --- HERO (ORTA ALAN) --- */
+        .hero {
+            /* DEĞİŞİKLİK BURADA YAPILDI: 0.5 yerine 0.2 kullanılarak resim parlatıldı */
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('unnamed (1).jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 75vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+            position: relative;
+            border-bottom: 5px solid #d4a017;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif; font-size: 4rem; margin-bottom: 15px; letter-spacing: 3px; 
+            text-shadow: 0 5px 20px rgba(0,0,0,0.9); line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.5rem; color: #fddb3a; font-weight: 500; 
+            text-shadow: 0 2px 10px rgba(0,0,0,1); letter-spacing: 1px;
+        }
+
+        /* --- ORTAK BÖLÜM STİLLERİ --- */
+        .section { padding: 90px 8%; overflow: hidden; }
+        .section-title { font-family: 'Playfair Display', serif; font-size: 2.5rem; text-align: center; margin-bottom: 60px; color: #222; }
+        .section-title span { color: #d4a017; font-style: italic; }
+
+        /* --- KURUMSAL --- */
+        .about-content { display: flex; flex-wrap: wrap; align-items: center; gap: 50px; }
+        .about-text { flex: 1; min-width: 300px; }
+        .about-text h3 { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 20px; }
+        .about-text p { margin-bottom: 15px; color: #555; font-size: 1.05rem; }
+        .about-img { flex: 1; min-width: 300px; }
+        .about-img img { width: 100%; border-radius: 8px; box-shadow: 0 15px 30px rgba(0,0,0,0.15); border: 5px solid #fff; }
+
+        /* --- ÜRÜNLER --- */
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .product-item { background: #fff; padding: 20px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); text-align: center; transition: all 0.4s ease; border: 1px solid #f1f1f1; display: flex; flex-direction: column; align-items: center; }
+        .product-item:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(212,160,23,0.15); border-color: #d4a017; }
+        .img-frame { width: 100%; height: 250px; overflow: hidden; border-radius: 10px; margin-bottom: 20px; border-bottom: 3px solid #fddb3a; }
+        .product-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .product-item:hover img { transform: scale(1.1); }
+        .product-item h3 { font-family: 'Playfair Display', serif; color: #222; font-size: 1.4rem; margin-top: auto; border-top: 1px solid #eee; padding-top: 15px; width: 100%; }
+
+        /* --- İLETİŞİM --- */
+        .contact-container { display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; }
+        .contact-details { flex: 1; min-width: 300px; }
+        .contact-card { background: #fdfdfd; padding: 20px; border-left: 5px solid #d4a017; margin-bottom: 20px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .contact-card h4 { font-size: 1.2rem; color: #111; margin-bottom: 5px; }
+        .contact-card a, .contact-card p { text-decoration: none; color: #555; font-size: 1.1rem; font-weight: 600; display: block; }
+        .contact-card i { color: #d4a017; margin-right: 10px; }
+        
+        .form-box { flex: 1; min-width: 300px; background: #fff; padding: 30px; box-shadow: 0 0 25px rgba(0,0,0,0.08); border-radius: 10px; }
+        .form-box h3 { font-family: 'Playfair Display', serif; margin-bottom: 20px; color: #d4a017; }
+        .form-box input, .form-box textarea { width: 100%; padding: 14px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 5px; background: #f9f9f9; font-family: inherit; }
+        .form-box button { width: 100%; background: #d4a017; color: #fff; border: none; padding: 14px; font-weight: bold; border-radius: 5px; cursor: pointer; transition: 0.3s; }
+        .form-box button:hover { background: #b88b14; }
+
+        .map-area { margin-top: 50px; width: 100%; height: 400px; border-radius: 10px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.1); border: 5px solid #fff; }
+
+        /* --- FOOTER --- */
+        footer { background: #111; color: #aaa; text-align: center; padding: 30px; font-size: 0.9rem; border-top: 4px solid #d4a017; }
+        
+        /* --- WHATSAPP BUTONU --- */
+        .wp-btn { position: fixed; bottom: 30px; right: 30px; background: #25d366; color: white; width: 65px; height: 65px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 35px; text-decoration: none; box-shadow: 0 4px 15px rgba(0,0,0,0.4); transition: 0.3s; z-index: 2000; }
+        .wp-btn:hover { transform: scale(1.1); background: #1da851; }
+
+        /* --- MOBİL UYUMLULUK --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1.2rem; }
+            
+            .header-container { flex-direction: column; text-align: center; }
+            .logo-area img { margin-bottom: 15px; }
+            nav ul { flex-wrap: wrap; justify-content: center; gap: 15px; }
+            
+            .section { padding: 60px 5%; }
+        }
+    </style>
+</head>
+<body>
+    <div id="progress-container"><div id="progress-bar"></div></div>
+
+    <header>
+        <div class="header-container">
+            <div class="logo-area">
+                <img src="logo.jpg" alt="NİĞ-KAY Susam"> 
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Anasayfa</a></li>
+                    <li><a href="#about">Kurumsal</a></li>
+                    <li><a href="#products">Ürünler</a></li>
+                    <li><a href="#contact">İletişim</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="hero" id="home">
+        <h1 data-aos="zoom-in" data-aos-duration="1500">NİĞ-KAY SUSAM</h1>
+        <p data-aos="fade-up" data-aos-delay="300">2002'den Beri Geleneksel Lezzet</p>
+    </div>
+
+    <section class="section" id="about" style="background: #fafafa;">
+        <h2 class="section-title" data-aos="fade-up">Hakkımızda</h2>
+        <div class="about-content">
+            <div class="about-text" data-aos="fade-right">
+                <h3>Yarım Asırlık <span style="color: #d4a017;">Tecrübe</span></h3>
+                <p>Niğ-Kay Susam olarak 2002 yılından bu yana Anadolu'nun en bereketli topraklarından gelen susamları, geleneksel taş değirmen usulüyle işliyoruz.</p>
+                <p>Teknolojiyi takip ederken doğallıktan ödün vermiyoruz. İvedik OSB'deki modern tesislerimizde, hijyenik koşullarda ürettiğimiz tahin ve susam çeşitlerini sofralarınıza ulaştırıyoruz. Kalitemiz, tecrübemiz ve müşterilerimize duyduğumuz saygı, bizi sektörde öncü kılan en büyük gücümüzdür.</p>
+            </div>
+            <div class="about-img" data-aos="fade-left">
+                <img src="fabrika-guclendirme-880x450-2.jpg" alt="Üretim Tesisi ve Fabrika">
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="products">
+        <h2 class="section-title" data-aos="fade-up">Doğal <span>Ürünlerimiz</span></h2>
+        <div class="products-grid">
+            <div class="product-item" data-aos="fade-up" data-aos-delay="100">
+                <div class="img-frame"><img src="unnamed (3).webp" alt="Pastalık Susam"></div>
+                <h3>Pastalık Susam</h3>
+            </div>
+            <div class="product-item" data-aos="fade-up" data-aos-delay="200">
+                <div class="img-frame"><img src="unnamed (1).webp" alt="Simitlik Susam"></div>
+                <h3>Simitlik Susam</h3>
+            </div>
+            <div class="product-item" data-aos="fade-up" data-aos-delay="300">
+                <div class="img-frame"><img src="product_5837ed0a6ae7a801c0279e2c0412515cz36101200599651.jpg" alt="Beyaz Haşhaş"></div>
+                <h3>Beyaz Haşhaş</h3>
+            </div>
+            <div class="product-item" data-aos="fade-up" data-aos-delay="400">
+                <div class="img-frame"><img src="hashas__23-74468_WebImage_b.webp" alt="Mavi Haşhaş"></div>
+                <h3>Mavi Haşhaş</h3>
+            </div>
+            <div class="product-item" data-aos="fade-up" data-aos-delay="500">
+                <div class="img-frame"><img src="corekotu.webp" alt="Çörekotu"></div>
+                <h3>Çörekotu</h3>
+            </div>
+            <div class="product-item" data-aos="fade-up" data-aos-delay="600">
+                <div class="img-frame"><img src="unnamed.webp" alt="Taş Değirmen Tahin"></div>
+                <h3>Taş Değirmen Tahin</h3>
+            </div>
+            <div class="product-item" data-aos="fade-up" data-aos-delay="700">
+                <div class="img-frame"><img src="1_org_zoom.webp" alt="NİĞ-KAY Teneke Tahin"></div>
+                <h3>Tahin (Teneke)</h3>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="contact" style="background: #fdfdfd;">
+        <h2 class="section-title" data-aos="fade-up">İletişim <span>Bilgileri</span></h2>
+        <div class="contact-container">
+            <div class="contact-details" data-aos="fade-right">
+                <div class="contact-card">
+                    <h4>Mustafa KIZILKAYA</h4>
+                    <a href="tel:05355256399"><i class="fas fa-phone-alt"></i>0535 525 63 99</a>
+                </div>
+                <div class="contact-card">
+                    <h4>Bayram KIZILKAYA</h4>
+                    <a href="tel:05388511451"><i class="fas fa-phone-alt"></i>0538 851 14 51</a>
+                </div>
+                <div class="contact-card" style="border-left-color: #333;">
+                    <h4>Fabrika & Satış Yeri</h4>
+                    <p><i class="fas fa-map-marker-alt" style="color: #333;"></i> İvedik OSB, 1537. Sk. No:37,<br>06378 Yenimahalle/ANKARA</p>
+                </div>
+            </div>
+            
+            <div class="form-box" data-aos="fade-left">
+                <h3>Bize Yazın</h3>
+                <form action="mailto:bilgi@nigkaysusam.com" method="post" enctype="text/plain">
+                    <input type="text" name="ad_soyad" placeholder="Adınız Soyadınız" required>
+                    <input type="tel" name="telefon" placeholder="Telefon Numaranız" required>
+                    <textarea name="mesaj" rows="4" placeholder="Sipariş veya Mesajınız..." required></textarea>
+                    <button type="submit">MAİL OLARAK GÖNDER</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="map-area" data-aos="zoom-in" data-aos-delay="200">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3057.409384918512!2d32.74805731538356!3d39.97607497941834!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14d3497d5b5b5b5b%3A0x5b5b5b5b5b5b5b5b!2s%C4%B0vedik%20OSB%2C%201537.%20Sk.%20No%3A37%2C%2006378%20Yenimahalle%2FAnkara!5e0!3m2!1str!2str!4v1625667890123!5m2!1str!2str" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2024 NİĞ-KAY SUSAM. Tüm Hakları Saklıdır.</p>
+    </footer>
+
+    <a href="https://wa.me/905388511451" class="wp-btn" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000, 
+            once: true,     
+            offset: 100     
+        });
+
+        window.onscroll = function() {myScrollIndicator()};
+        function myScrollIndicator() {
+            var winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            var scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+        }
+    </script>
+</body>
+</html>
